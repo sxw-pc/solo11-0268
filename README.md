@@ -14,3 +14,7 @@
 ### Verified node allocation samples
 
 After a resize is effective, its active reservation conservatively counts against node capacity until an `allocation-sample` names that request in the absolute allocation. Send the event on `capacity` with `node`, a newer `generation`, `cpu`, `allocated` and `included` request IDs. Only local completed requests can be absorbed. Later samples carry forward their IDs, and cannot reduce allocation below their absorbed growth. Pending claims enter review when the sample replaces the node generation. Legacy `node` events still work before the first reconciled sample. See `fixtures/allocation.json` for a full offline run.
+
+### CPU workload validation
+
+An opted-in resize has a `request workload-profile` with a required work count and a deadline in local scheduling ticks. After dispatch, `runtime workload-probe` runs a deterministic queue against available tick capacities, arrivals and the requested container CPU limit. `observe-limit` requires a matching proof for the same runtime order and node generation. Requests without profiles keep their existing contract. The fixture `fixtures/workload.json` contains a short run and a successful proof before final observation.

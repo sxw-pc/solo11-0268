@@ -1,11 +1,14 @@
+from . import workload
 from .store import one,rows
 SCHEMA='''
 CREATE TABLE IF NOT EXISTS tenant_limits(tenant TEXT PRIMARY KEY,cpu INTEGER,memory INTEGER);
 CREATE TABLE IF NOT EXISTS resize_requests(id TEXT PRIMARY KEY,pod TEXT,container TEXT,uid TEXT,tenant TEXT,generation INTEGER,old_cpu INTEGER,target_cpu INTEGER,status TEXT);
 CREATE TABLE IF NOT EXISTS quota_holds(id TEXT PRIMARY KEY,request TEXT,tenant TEXT,delta INTEGER,status TEXT);
-'''
+''' + workload.SCHEMA
 def handle(db,x):
     op=x['op']
+    if op=='workload-profile':
+        return workload.declare(db,x)
     if op=='limit':
         if x['cpu']<0:return {'decision':'invalid_limit'}
         db.execute('INSERT INTO tenant_limits VALUES(?,?,?) ON CONFLICT(tenant) DO UPDATE SET cpu=excluded.cpu,memory=excluded.memory',(x['tenant'],x['cpu'],x.get('memory',0)))

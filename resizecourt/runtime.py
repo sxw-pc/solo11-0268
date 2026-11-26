@@ -1,3 +1,4 @@
+from . import workload
 from .store import one
 SCHEMA='''
 CREATE TABLE IF NOT EXISTS runtime_orders(id TEXT PRIMARY KEY,request TEXT,node TEXT,uid TEXT,generation INTEGER,status TEXT);
@@ -6,6 +7,8 @@ CREATE TABLE IF NOT EXISTS rollback_cases(id TEXT PRIMARY KEY,request TEXT,at IN
 '''
 def handle(db,x):
     op=x['op']
+    if op=='workload-probe':
+        return workload.probe(db,x)
     if op=='runtime-apply':
         r=one(db,'SELECT * FROM resize_requests WHERE id=?',(x['request'],))
         c=one(db,"SELECT * FROM capacity_claims WHERE request=? AND status='held'",(x['request'],))
@@ -26,6 +29,8 @@ def handle(db,x):
         node=one(db,'SELECT * FROM node_capacity WHERE id=?',(order['node'],))
         if not claim or claim['status']!='held' or not node or node['status']!='active' or node['generation']!=claim['generation']:
             return {'decision':'capacity_stale'}
+        if x['cpu']==r['target_cpu'] and not workload.proves_observation(db,x,order,node):
+            return {'decision':'workload_unproven'}
         status='matched' if x['cpu']==r['target_cpu'] else 'mismatch'
         db.execute('INSERT INTO observations VALUES(?,?,?,?,?,?)',(x['id'],r['id'],x['uid'],x['cpu'],x['at'],status))
         if status=='matched':
