@@ -1,0 +1,58 @@
+[
+  {
+    "command": "request",
+    "input": {
+      "event_id": "limit",
+      "op": "limit",
+      "tenant": "t",
+      "cpu": 4,
+      "memory": 8
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "req",
+      "op": "resize-propose",
+      "id": "req",
+      "pod": "p",
+      "container": "main",
+      "uid": "u1",
+      "tenant": "t",
+      "generation": 1,
+      "old_cpu": 2,
+      "target_cpu": 4
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "quota",
+      "op": "quota-hold",
+      "id": "quota",
+      "request": "req"
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "node",
+      "op": "node",
+      "id": "n1",
+      "generation": 1,
+      "cpu": 8,
+      "allocated": 4
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "reserve",
+      "op": "node-reserve",
+      "id": "reserve",
+      "claim": "claim",
+      "request": "req",
+      "node": "n1"
+    }
+  }
+]

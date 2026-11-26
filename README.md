@@ -1,0 +1,12 @@
+# 原地资源调整与容器生效核验庭
+
+# 项目生成提示词：原地资源调整与容器生效核验庭
+
+面向容器容量与节点运行时团队，实现一个离线可运行的云原生业务控制台。场景：不中断 Pod 地改变资源上限时，平台需要证明配额、节点预留和实际容器限制一致。边界：使用本地运行时回执和 cgroup 快照，不修改宿主机资源限制。
+
+使用 Python 3.11+ 标准库、SQLite、unittest；提供 `python -m resizecourt` 单命令 CLI。每个命令以 SQLite IMMEDIATE 事务写入业务状态与不可变原始事件；相同业务身份和相同内容幂等，冲突内容拒绝；回放要从原始事件重建所有业务表并逐表比较。
+
+
+
+三个独立命令：`python -m resizecourt request --db state.sqlite --fixture fixtures/request_normal.json`, `python -m resizecourt capacity --db state.sqlite --fixture fixtures/capacity_normal.json`, `python -m resizecourt runtime --db state.sqlite --fixture fixtures/runtime_normal.json`。
+回放 `python -m resizecourt replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
