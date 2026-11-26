@@ -1,0 +1,98 @@
+[
+  {
+    "command": "thermal",
+    "input": {
+      "op": "cooling-check",
+      "event_id": "projected",
+      "id": "c1",
+      "board": "b",
+      "ambient": 10,
+      "start": 12,
+      "limit": 18,
+      "forecast": [
+        4,
+        4,
+        4
+      ],
+      "fan": [
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "command": "power",
+    "input": {
+      "op": "power-sample",
+      "event_id": "peak",
+      "board": "b",
+      "tick": 0,
+      "load": 10
+    }
+  },
+  {
+    "command": "thermal",
+    "input": {
+      "op": "cooling-check",
+      "event_id": "measured",
+      "id": "c2",
+      "board": "b",
+      "ambient": 10,
+      "start": 12,
+      "limit": 18,
+      "forecast": [
+        4,
+        4,
+        4
+      ],
+      "fan": [
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "command": "power",
+    "input": {
+      "op": "power-sample",
+      "event_id": "skipped",
+      "board": "b",
+      "tick": 2,
+      "load": 0
+    }
+  },
+  {
+    "command": "power",
+    "input": {
+      "op": "power-sample",
+      "event_id": "low",
+      "board": "b",
+      "tick": 1,
+      "load": 0
+    }
+  },
+  {
+    "command": "thermal",
+    "input": {
+      "op": "cooling-check",
+      "event_id": "next",
+      "id": "c3",
+      "board": "b",
+      "ambient": 10,
+      "start": 12,
+      "limit": 18,
+      "forecast": [
+        4,
+        4,
+        4
+      ],
+      "fan": [
+        2,
+        2,
+        2
+      ]
+    }
+  }
+]

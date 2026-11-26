@@ -30,3 +30,7 @@ Publish adjacent tenant tariffs with `rates tariff-publish`; each specifies inte
 ### Synthetic CPU offer purchasing
 
 `offers offer-price` prices a fixed future CPU interval at the purchaser's published tariffs without a resize request. Quotes require coverage for the full interval and retain their price lines. An `offers budget-open` event establishes the purchaser's local credit balance. `offers offer-buy` purchases one matching quote and consumes the corresponding balance. The resulting offer is a procurement record, with no effect on node admission. Run `fixtures/offers.json` for a full example.
+
+### Synthetic board cooling checks
+
+`power power-sample` records consecutive integer heat input observations for a named synthetic test board. `thermal cooling-check` replaces forecast ticks with measured values where available, simulates an integer temperature trajectory under an explicit fan schedule, and records the first-class limit decision. The cooling model has no connection to any real device. See `fixtures/thermal.json`.
