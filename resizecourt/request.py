@@ -33,5 +33,7 @@ def handle(db,x):
         if not r or r['status'] not in ('proposed','held'):return {'decision':'cancel_denied'}
         db.execute("UPDATE resize_requests SET status='cancelled' WHERE id=?",(r['id'],))
         db.execute("UPDATE quota_holds SET status='released' WHERE request=?",(r['id'],))
+        db.execute("UPDATE node_reservations SET status='released' WHERE request=? AND status='active'",(r['id'],))
+        db.execute("UPDATE capacity_claims SET status='cancelled' WHERE request=? AND status='held'",(r['id'],))
         return {'decision':'resize_cancelled'}
     return {'decision':'unknown_operation'}

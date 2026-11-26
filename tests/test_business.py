@@ -68,5 +68,12 @@ class BusinessTests(unittest.TestCase):
         self.assertEqual(run(self.db,'runtime',{'event_id':'rollback-offline','op':'rollback','id':'rollback-offline','request':'req','at':8})['decision'],'rollback_pending')
         self.assertEqual(run(self.db,'runtime',dict(observation,event_id='observe-after-rollback',id='observe-after-rollback'))['decision'],'observation_denied')
         self.assertEqual(run(self.db,'runtime',{'event_id':'rollback-confirm','op':'rollback-observe','case':'rollback-offline','uid':'u1','cpu':2})['decision'],'rollback_complete')
+    def test_cancel_releases_node_reservation_and_old_claim(self):
+        events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
+        for event in events[:5]:run(self.db,event['command'],event['input'])
+        self.assertEqual(run(self.db,'request',{'event_id':'cancel','op':'cancel','request':'req'})['decision'],'resize_cancelled')
+        self.assertEqual(one(self.db,"SELECT status FROM node_reservations WHERE id='reserve'")['status'],'released')
+        self.assertEqual(one(self.db,"SELECT status FROM capacity_claims WHERE id='claim'")['status'],'cancelled')
+        self.assertEqual(run(self.db,'runtime',{'event_id':'late-apply','op':'runtime-apply','id':'late-apply','request':'req'})['decision'],'apply_denied')
 
 print('module_file',resizecourt.__file__)
