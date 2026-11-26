@@ -1,0 +1,157 @@
+[
+  {
+    "command": "request",
+    "input": {
+      "event_id": "limit",
+      "op": "limit",
+      "tenant": "t",
+      "cpu": 4,
+      "memory": 8
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "req",
+      "op": "resize-propose",
+      "id": "req",
+      "pod": "p",
+      "container": "main",
+      "uid": "u1",
+      "tenant": "t",
+      "generation": 1,
+      "old_cpu": 2,
+      "target_cpu": 4
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "quota",
+      "op": "quota-hold",
+      "id": "quota",
+      "request": "req"
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "node",
+      "op": "node",
+      "id": "n1",
+      "generation": 1,
+      "cpu": 8,
+      "allocated": 4
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "reserve",
+      "op": "node-reserve",
+      "id": "reserve",
+      "claim": "claim",
+      "request": "req",
+      "node": "n1"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "order",
+      "op": "runtime-apply",
+      "id": "order",
+      "request": "req"
+    }
+  },
+  {
+    "command": "rates",
+    "input": {
+      "event_id": "old-tariff",
+      "op": "tariff-publish",
+      "id": "old",
+      "tenant": "t",
+      "starts": 0,
+      "ends": 10,
+      "units_per_cpu_tick": 2
+    }
+  },
+  {
+    "command": "charge",
+    "input": {
+      "event_id": "early-charge",
+      "op": "charge-post",
+      "id": "early-charge",
+      "request": "req",
+      "starts": 8,
+      "ends": 13
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "observed",
+      "op": "observe-limit",
+      "id": "observed",
+      "request": "req",
+      "uid": "u1",
+      "generation": 1,
+      "cpu": 4,
+      "at": 5
+    }
+  },
+  {
+    "command": "charge",
+    "input": {
+      "event_id": "gap",
+      "op": "charge-post",
+      "id": "gap",
+      "request": "req",
+      "starts": 8,
+      "ends": 13
+    }
+  },
+  {
+    "command": "rates",
+    "input": {
+      "event_id": "new-tariff",
+      "op": "tariff-publish",
+      "id": "new",
+      "tenant": "t",
+      "starts": 10,
+      "ends": 20,
+      "units_per_cpu_tick": 3
+    }
+  },
+  {
+    "command": "charge",
+    "input": {
+      "event_id": "charge",
+      "op": "charge-post",
+      "id": "charge",
+      "request": "req",
+      "starts": 8,
+      "ends": 13
+    }
+  },
+  {
+    "command": "charge",
+    "input": {
+      "event_id": "conflict",
+      "op": "charge-post",
+      "id": "conflict",
+      "request": "req",
+      "starts": 8,
+      "ends": 14
+    }
+  },
+  {
+    "command": "charge",
+    "input": {
+      "event_id": "reverse",
+      "op": "charge-reverse",
+      "id": "reverse",
+      "charge": "charge"
+    }
+  }
+]

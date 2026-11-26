@@ -18,3 +18,7 @@ After a resize is effective, its active reservation conservatively counts agains
 ### CPU workload validation
 
 An opted-in resize has a `request workload-profile` with a required work count and a deadline in local scheduling ticks. After dispatch, `runtime workload-probe` runs a deterministic queue against available tick capacities, arrivals and the requested container CPU limit. `observe-limit` requires a matching proof for the same runtime order and node generation. Requests without profiles keep their existing contract. The fixture `fixtures/workload.json` contains a short run and a successful proof before final observation.
+
+### Synthetic CPU charges
+
+Publish adjacent tenant tariffs with `rates tariff-publish`; each specifies integer units per extra CPU per tick over a half-open interval. `charge charge-post` only accepts effective requests with complete tariff coverage and rejects overlapping charge periods for a request. Each time slice records its applied tariff. `charge charge-reverse` issues one linked negative entry while keeping the original charge. Run `fixtures/charges.json` for an offline example.
