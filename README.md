@@ -10,3 +10,7 @@
 
 三个独立命令：`python -m resizecourt request --db state.sqlite --fixture fixtures/request_normal.json`, `python -m resizecourt capacity --db state.sqlite --fixture fixtures/capacity_normal.json`, `python -m resizecourt runtime --db state.sqlite --fixture fixtures/runtime_normal.json`。
 回放 `python -m resizecourt replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
+
+### Verified node allocation samples
+
+After a resize is effective, its active reservation conservatively counts against node capacity until an `allocation-sample` names that request in the absolute allocation. Send the event on `capacity` with `node`, a newer `generation`, `cpu`, `allocated` and `included` request IDs. Only local completed requests can be absorbed. Later samples carry forward their IDs, and cannot reduce allocation below their absorbed growth. Pending claims enter review when the sample replaces the node generation. Legacy `node` events still work before the first reconciled sample. See `fixtures/allocation.json` for a full offline run.

@@ -1,13 +1,18 @@
+from . import allocations
 from .store import one
 SCHEMA='''
 CREATE TABLE IF NOT EXISTS node_capacity(id TEXT PRIMARY KEY,generation INTEGER,cpu INTEGER,allocated INTEGER,status TEXT);
 CREATE TABLE IF NOT EXISTS node_reservations(id TEXT PRIMARY KEY,node TEXT,request TEXT,delta INTEGER,status TEXT);
 CREATE TABLE IF NOT EXISTS capacity_claims(id TEXT PRIMARY KEY,request TEXT,node TEXT,generation INTEGER,status TEXT);
-'''
+''' + allocations.SCHEMA
 def handle(db,x):
     op=x['op']
+    if op=='allocation-sample':
+        return allocations.reconcile(db,x)
     if op=='node':
         old=one(db,'SELECT * FROM node_capacity WHERE id=?',(x['id'],))
+        if old and one(db,'SELECT 1 FROM allocation_samples WHERE node=?',(x['id'],)):
+            return {'decision':'allocation_sample_required'}
         if old and x['generation']<=old['generation']:return {'decision':'stale_node'}
         if x['cpu']<x['allocated'] or x['allocated']<0:return {'decision':'invalid_capacity'}
         db.execute('INSERT INTO node_capacity VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,cpu=excluded.cpu,allocated=excluded.allocated,status=excluded.status',(x['id'],x['generation'],x['cpu'],x['allocated'],'active'))
