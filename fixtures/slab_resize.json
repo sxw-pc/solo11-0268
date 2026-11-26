@@ -1,0 +1,298 @@
+[
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-create",
+      "op": "bank",
+      "bank": "ordinary",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-F",
+      "op": "place",
+      "bank": "ordinary",
+      "id": "F",
+      "start": 2,
+      "data": [
+        "f"
+      ],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-A",
+      "op": "place",
+      "bank": "ordinary",
+      "id": "A",
+      "start": 3,
+      "data": [
+        "a0",
+        "a1"
+      ],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-B",
+      "op": "place",
+      "bank": "ordinary",
+      "id": "B",
+      "start": 6,
+      "data": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "ordinary-shrink",
+      "op": "shrink",
+      "bank": "ordinary",
+      "size": 6
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-read-A",
+      "op": "read",
+      "bank": "ordinary",
+      "id": "A"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "ordinary-read-B",
+      "op": "read",
+      "bank": "ordinary",
+      "id": "B"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "ordinary-give",
+      "op": "claim-tail",
+      "bank": "ordinary",
+      "id": "ordinary-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-create",
+      "op": "bank",
+      "bank": "manual",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-F",
+      "op": "place",
+      "bank": "manual",
+      "id": "F",
+      "start": 2,
+      "data": [
+        "f"
+      ],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-A",
+      "op": "place",
+      "bank": "manual",
+      "id": "A",
+      "start": 3,
+      "data": [
+        "a0",
+        "a1"
+      ],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-B",
+      "op": "place",
+      "bank": "manual",
+      "id": "B",
+      "start": 6,
+      "data": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-move-A",
+      "op": "move",
+      "bank": "manual",
+      "id": "A",
+      "start": 0
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "manual-shrink",
+      "op": "shrink",
+      "bank": "manual",
+      "size": 6
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-read-A",
+      "op": "read",
+      "bank": "manual",
+      "id": "A"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "manual-read-B",
+      "op": "read",
+      "bank": "manual",
+      "id": "B"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "manual-give",
+      "op": "claim-tail",
+      "bank": "manual",
+      "id": "manual-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-create",
+      "op": "bank",
+      "bank": "leased",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-F",
+      "op": "place",
+      "bank": "leased",
+      "id": "F",
+      "start": 2,
+      "data": [
+        "f"
+      ],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-A",
+      "op": "place",
+      "bank": "leased",
+      "id": "A",
+      "start": 3,
+      "data": [
+        "a0",
+        "a1"
+      ],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-B",
+      "op": "place",
+      "bank": "leased",
+      "id": "B",
+      "start": 6,
+      "data": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-move-A",
+      "op": "move",
+      "bank": "leased",
+      "id": "A",
+      "start": 0
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-shrink",
+      "op": "shrink",
+      "bank": "leased",
+      "size": 6
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-read-A",
+      "op": "read",
+      "bank": "leased",
+      "id": "A"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-read-B",
+      "op": "read",
+      "bank": "leased",
+      "id": "B"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-give",
+      "op": "claim-tail",
+      "bank": "leased",
+      "id": "leased-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  }
+]
