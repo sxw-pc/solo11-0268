@@ -1,0 +1,212 @@
+[
+  {
+    "command": "request",
+    "input": {
+      "event_id": "limit",
+      "op": "limit",
+      "tenant": "t",
+      "cpu": 4,
+      "memory": 8
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "req",
+      "op": "resize-propose",
+      "id": "req",
+      "pod": "p",
+      "container": "main",
+      "uid": "u1",
+      "tenant": "t",
+      "generation": 1,
+      "old_cpu": 2,
+      "target_cpu": 4
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "quota",
+      "op": "quota-hold",
+      "id": "quota",
+      "request": "req"
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "node",
+      "op": "node",
+      "id": "n1",
+      "generation": 1,
+      "cpu": 8,
+      "allocated": 4
+    }
+  },
+  {
+    "command": "request",
+    "input": {
+      "event_id": "profile",
+      "op": "workload-profile",
+      "request": "req",
+      "required": 7,
+      "deadline": 2
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "reserve",
+      "op": "node-reserve",
+      "id": "reserve",
+      "claim": "claim",
+      "request": "req",
+      "node": "n1"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "order",
+      "op": "runtime-apply",
+      "id": "order",
+      "request": "req"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "premature",
+      "op": "observe-limit",
+      "id": "premature",
+      "request": "req",
+      "uid": "u1",
+      "generation": 1,
+      "cpu": 4,
+      "at": 5
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "short",
+      "op": "workload-probe",
+      "id": "short",
+      "available": [
+        2,
+        2
+      ],
+      "request": "req",
+      "order": "order",
+      "uid": "u1",
+      "cpu": 4,
+      "demand": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "proved",
+      "op": "workload-probe",
+      "id": "proved",
+      "available": [
+        4,
+        4
+      ],
+      "request": "req",
+      "order": "order",
+      "uid": "u1",
+      "cpu": 4,
+      "demand": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "command": "service",
+    "input": {
+      "op": "trial-run",
+      "id": "trial",
+      "request": "req",
+      "slots": [
+        4,
+        4,
+        4
+      ],
+      "jobs": [
+        {
+          "id": "A",
+          "at": 0,
+          "work": 3,
+          "due": 1
+        },
+        {
+          "id": "B",
+          "at": 0,
+          "work": 4,
+          "due": 2
+        },
+        {
+          "id": "C",
+          "at": 1,
+          "work": 6,
+          "due": 3
+        }
+      ],
+      "event_id": "early-trial"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "observed",
+      "op": "observe-limit",
+      "id": "observed",
+      "request": "req",
+      "uid": "u1",
+      "generation": 1,
+      "cpu": 4,
+      "at": 5,
+      "workload_proof": "proved"
+    }
+  },
+  {
+    "command": "service",
+    "input": {
+      "op": "trial-run",
+      "id": "trial",
+      "request": "req",
+      "slots": [
+        4,
+        4,
+        4
+      ],
+      "jobs": [
+        {
+          "id": "A",
+          "at": 0,
+          "work": 3,
+          "due": 1
+        },
+        {
+          "id": "B",
+          "at": 0,
+          "work": 4,
+          "due": 2
+        },
+        {
+          "id": "C",
+          "at": 1,
+          "work": 6,
+          "due": 3
+        }
+      ],
+      "event_id": "ready-trial"
+    }
+  }
+]

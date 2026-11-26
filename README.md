@@ -22,3 +22,7 @@ An opted-in resize has a `request workload-profile` with a required work count a
 ### Synthetic CPU charges
 
 Publish adjacent tenant tariffs with `rates tariff-publish`; each specifies integer units per extra CPU per tick over a half-open interval. `charge charge-post` only accepts effective requests with complete tariff coverage and rejects overlapping charge periods for a request. Each time slice records its applied tariff. `charge charge-reverse` issues one linked negative entry while keeping the original charge. Run `fixtures/charges.json` for an offline example.
+
+### Customer deadline trials
+
+`service trial-run` replays synthetic customer jobs under an observed resize's old and new CPU limits against the same supplied per-tick capacity trace. Jobs enter in arrival and ID order. Within a tick the FIFO queue shares the CPU budget until it is spent, then continues at the next tick. The command returns both completion ticks and whether each job met its deadline. It preserves unfinished jobs as null completions. Run `fixtures/service.json` for an example with a before-and-after runtime observation.
