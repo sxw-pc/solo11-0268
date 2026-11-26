@@ -53,5 +53,20 @@ class BusinessTests(unittest.TestCase):
         self.assertEqual(run(self.db,'capacity',{'event_id':'node-small','op':'node','id':'n1','generation':2,'cpu':5,'allocated':4})['decision'],'node_recorded')
         self.assertEqual(run(self.db,'capacity',{'event_id':'reserve-fail','op':'node-reserve','id':'reserve-fail','claim':'claim-fail','request':'req','node':'n1'})['decision'],'node_insufficient')
         self.assertEqual(one(self.db,"SELECT status FROM resize_requests WHERE id='req'")['status'],'held')
+    def test_one_request_cannot_reserve_two_nodes(self):
+        events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
+        for event in events[:5]:run(self.db,event['command'],event['input'])
+        self.assertEqual(run(self.db,'capacity',{'event_id':'n2','op':'node','id':'n2','generation':1,'cpu':8,'allocated':2})['decision'],'node_recorded')
+        self.assertEqual(run(self.db,'capacity',{'event_id':'reserve-2','op':'node-reserve','id':'reserve-2','claim':'claim-2','request':'req','node':'n2'})['decision'],'request_already_reserved')
+        self.assertEqual(one(self.db,"SELECT COUNT(*) n FROM node_reservations WHERE request='req' AND status='active'")['n'],1)
+    def test_offline_node_cannot_confirm_resize_and_rollback_is_terminal(self):
+        events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
+        for event in events[:6]:run(self.db,event['command'],event['input'])
+        self.assertEqual(run(self.db,'capacity',{'event_id':'node-fail-early','op':'node-fail','node':'n1'})['decision'],'node_fenced')
+        observation={'event_id':'observe-offline','op':'observe-limit','id':'observe-offline','request':'req','uid':'u1','generation':1,'cpu':4,'at':7}
+        self.assertEqual(run(self.db,'runtime',observation)['decision'],'capacity_stale')
+        self.assertEqual(run(self.db,'runtime',{'event_id':'rollback-offline','op':'rollback','id':'rollback-offline','request':'req','at':8})['decision'],'rollback_pending')
+        self.assertEqual(run(self.db,'runtime',dict(observation,event_id='observe-after-rollback',id='observe-after-rollback'))['decision'],'observation_denied')
+        self.assertEqual(run(self.db,'runtime',{'event_id':'rollback-confirm','op':'rollback-observe','case':'rollback-offline','uid':'u1','cpu':2})['decision'],'rollback_complete')
 
 print('module_file',resizecourt.__file__)

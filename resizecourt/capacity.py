@@ -17,6 +17,8 @@ def handle(db,x):
         r=one(db,'SELECT * FROM resize_requests WHERE id=?',(x['request'],))
         n=one(db,'SELECT * FROM node_capacity WHERE id=?',(x['node'],))
         if not r or r['status']!='held' or not n or n['status']!='active':return {'decision':'reservation_denied'}
+        if one(db,"SELECT 1 FROM node_reservations WHERE request=? AND status='active'",(r['id'],)):
+            return {'decision':'request_already_reserved'}
         delta=max(0,r['target_cpu']-r['old_cpu'])
         used=one(db,"SELECT COALESCE(SUM(delta),0) n FROM node_reservations WHERE node=? AND status='active'",(n['id'],))['n']
         if n['cpu']-n['allocated']-used<delta:return {'decision':'node_insufficient'}

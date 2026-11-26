@@ -9,7 +9,9 @@ def handle(db,x):
     if op=='runtime-apply':
         r=one(db,'SELECT * FROM resize_requests WHERE id=?',(x['request'],))
         c=one(db,"SELECT * FROM capacity_claims WHERE request=? AND status='held'",(x['request'],))
-        if not r or r['status']!='held' or not c:return {'decision':'apply_denied'}
+        reserve=one(db,"SELECT * FROM node_reservations WHERE request=? AND status='active'",(x['request'],))
+        if not r or r['status']!='held' or not c or not reserve or reserve['node']!=c['node']:
+            return {'decision':'apply_denied'}
         n=one(db,'SELECT * FROM node_capacity WHERE id=?',(c['node'],))
         if not n or n['generation']!=c['generation'] or n['status']!='active':return {'decision':'capacity_stale'}
         db.execute('INSERT INTO runtime_orders VALUES(?,?,?,?,?,?)',(x['id'],r['id'],c['node'],r['uid'],r['generation'],'dispatched'))
@@ -20,6 +22,10 @@ def handle(db,x):
         order=one(db,'SELECT * FROM runtime_orders WHERE request=?',(x['request'],))
         if not r or r['status']!='observing' or not order or x['uid']!=r['uid'] or x['generation']!=r['generation']:
             return {'decision':'observation_denied'}
+        claim=one(db,'SELECT * FROM capacity_claims WHERE request=?',(r['id'],))
+        node=one(db,'SELECT * FROM node_capacity WHERE id=?',(order['node'],))
+        if not claim or claim['status']!='held' or not node or node['status']!='active' or node['generation']!=claim['generation']:
+            return {'decision':'capacity_stale'}
         status='matched' if x['cpu']==r['target_cpu'] else 'mismatch'
         db.execute('INSERT INTO observations VALUES(?,?,?,?,?,?)',(x['id'],r['id'],x['uid'],x['cpu'],x['at'],status))
         if status=='matched':
@@ -30,11 +36,12 @@ def handle(db,x):
         r=one(db,'SELECT * FROM resize_requests WHERE id=?',(x['request'],))
         if not r or r['status']!='observing':return {'decision':'rollback_denied'}
         db.execute('INSERT INTO rollback_cases VALUES(?,?,?,?)',(x['id'],r['id'],x['at'],'pending'))
+        db.execute("UPDATE resize_requests SET status='rolling_back' WHERE id=?",(r['id'],))
         return {'decision':'rollback_pending'}
     if op=='rollback-observe':
         case=one(db,'SELECT * FROM rollback_cases WHERE id=?',(x['case'],))
         r=one(db,'SELECT * FROM resize_requests WHERE id=?',(case['request'],)) if case else None
-        if not r or case['status']!='pending' or x['uid']!=r['uid'] or x['cpu']!=r['old_cpu']:
+        if not r or case['status']!='pending' or r['status']!='rolling_back' or x['uid']!=r['uid'] or x['cpu']!=r['old_cpu']:
             return {'decision':'rollback_unproven'}
         db.execute("UPDATE rollback_cases SET status='done' WHERE id=?",(case['id'],))
         db.execute("UPDATE resize_requests SET status='rolled_back' WHERE id=?",(r['id'],))
