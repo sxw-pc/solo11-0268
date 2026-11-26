@@ -1,0 +1,98 @@
+[
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "budget",
+      "op": "budget-open",
+      "purchaser": "workshop",
+      "balance": 16
+    }
+  },
+  {
+    "command": "rates",
+    "input": {
+      "event_id": "t1",
+      "op": "tariff-publish",
+      "id": "t1",
+      "tenant": "workshop",
+      "starts": 0,
+      "ends": 2,
+      "units_per_cpu_tick": 2
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "not-yet",
+      "op": "offer-price",
+      "id": "q",
+      "purchaser": "workshop",
+      "starts": 0,
+      "ends": 4,
+      "cpu": 2
+    }
+  },
+  {
+    "command": "rates",
+    "input": {
+      "event_id": "t2",
+      "op": "tariff-publish",
+      "id": "t2",
+      "tenant": "workshop",
+      "starts": 2,
+      "ends": 4,
+      "units_per_cpu_tick": 1
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "quote",
+      "op": "offer-price",
+      "id": "q",
+      "purchaser": "workshop",
+      "starts": 0,
+      "ends": 4,
+      "cpu": 2
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "second",
+      "op": "offer-price",
+      "id": "q2",
+      "purchaser": "workshop",
+      "starts": 0,
+      "ends": 4,
+      "cpu": 1
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "buy-wrong-party",
+      "op": "offer-buy",
+      "offer": "q",
+      "purchaser": "other"
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "buy",
+      "op": "offer-buy",
+      "offer": "q",
+      "purchaser": "workshop"
+    }
+  },
+  {
+    "command": "offers",
+    "input": {
+      "event_id": "over-budget",
+      "op": "offer-buy",
+      "offer": "q2",
+      "purchaser": "workshop"
+    }
+  }
+]

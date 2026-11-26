@@ -26,3 +26,7 @@ Publish adjacent tenant tariffs with `rates tariff-publish`; each specifies inte
 ### Customer deadline trials
 
 `service trial-run` replays synthetic customer jobs under an observed resize's old and new CPU limits against the same supplied per-tick capacity trace. Jobs enter in arrival and ID order. Within a tick the FIFO queue shares the CPU budget until it is spent, then continues at the next tick. The command returns both completion ticks and whether each job met its deadline. It preserves unfinished jobs as null completions. Run `fixtures/service.json` for an example with a before-and-after runtime observation.
+
+### Synthetic CPU offer purchasing
+
+`offers offer-price` prices a fixed future CPU interval at the purchaser's published tariffs without a resize request. Quotes require coverage for the full interval and retain their price lines. An `offers budget-open` event establishes the purchaser's local credit balance. `offers offer-buy` purchases one matching quote and consumes the corresponding balance. The resulting offer is a procurement record, with no effect on node admission. Run `fixtures/offers.json` for a full example.
