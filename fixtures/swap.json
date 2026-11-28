@@ -1,0 +1,166 @@
+[
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "swap-open",
+      "op": "swap-open",
+      "id": "swap-1",
+      "device_path": "swap_device.sqlite",
+      "targets": {"X": ["b", "c"], "Y": ["a"]}
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "borrow-s",
+      "op": "slot-borrow",
+      "swap_id": "swap-1",
+      "pair": "s"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "m1",
+      "op": "mask-replace",
+      "id": "m1",
+      "swap_id": "swap-1",
+      "group": "X",
+      "mask": ["a", "s"],
+      "at": 1
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-0",
+      "op": "probe-send",
+      "id": "probe-0",
+      "swap_id": "swap-1",
+      "group": "X",
+      "at": 2
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "m2",
+      "op": "mask-replace",
+      "id": "m2",
+      "swap_id": "swap-1",
+      "group": "X",
+      "mask": ["s"],
+      "at": 3
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-1",
+      "op": "probe-send",
+      "id": "probe-1",
+      "swap_id": "swap-1",
+      "group": "X",
+      "at": 4
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "m3",
+      "op": "mask-replace",
+      "id": "m3",
+      "swap_id": "swap-1",
+      "group": "Y",
+      "mask": ["a"],
+      "at": 5
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-2",
+      "op": "probe-send",
+      "id": "probe-2",
+      "swap_id": "swap-1",
+      "group": "Y",
+      "at": 6
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "m4",
+      "op": "mask-replace",
+      "id": "m4",
+      "swap_id": "swap-1",
+      "group": "X",
+      "mask": ["b", "s"],
+      "at": 7
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-3",
+      "op": "probe-send",
+      "id": "probe-3",
+      "swap_id": "swap-1",
+      "group": "X",
+      "at": 8
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "m5",
+      "op": "mask-replace",
+      "id": "m5",
+      "swap_id": "swap-1",
+      "group": "X",
+      "mask": ["b", "c"],
+      "at": 9
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-4",
+      "op": "probe-send",
+      "id": "probe-4",
+      "swap_id": "swap-1",
+      "group": "X",
+      "at": 10
+    }
+  },
+  {
+    "command": "capacity",
+    "input": {
+      "event_id": "return-s",
+      "op": "slot-return",
+      "swap_id": "swap-1",
+      "pair": "s"
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "probe-5",
+      "op": "probe-send",
+      "id": "probe-5",
+      "swap_id": "swap-1",
+      "group": "X",
+      "at": 11
+    }
+  },
+  {
+    "command": "runtime",
+    "input": {
+      "event_id": "complete",
+      "op": "swap-complete",
+      "id": "complete",
+      "swap_id": "swap-1",
+      "at": 12
+    }
+  }
+]
