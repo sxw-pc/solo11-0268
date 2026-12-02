@@ -1,0 +1,541 @@
+[
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-create",
+      "op": "bank",
+      "bank": "stable",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-F",
+      "op": "place",
+      "bank": "stable",
+      "id": "F",
+      "start": 2,
+      "data": ["f"],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-A",
+      "op": "place",
+      "bank": "stable",
+      "id": "A",
+      "start": 3,
+      "data": ["a0", "a1"],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-B",
+      "op": "place",
+      "bank": "stable",
+      "id": "B",
+      "start": 6,
+      "data": ["b0", "b1", "b2"]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "stable-shrink",
+      "op": "shrink",
+      "bank": "stable",
+      "size": 6,
+      "id": "stable-order"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-read-A-mid",
+      "op": "read",
+      "bank": "stable",
+      "id": "A"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-read-B-mid",
+      "op": "read",
+      "bank": "stable",
+      "id": "B"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "stable-tail-mid",
+      "op": "claim-tail",
+      "bank": "stable",
+      "id": "stable-claim-mid",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "stable-advance-1",
+      "op": "advance",
+      "bank": "stable",
+      "order": "stable-order"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "stable-advance-1",
+      "op": "advance",
+      "bank": "stable",
+      "order": "stable-order"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-read-A-end",
+      "op": "read",
+      "bank": "stable",
+      "id": "A"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "stable-read-B-end",
+      "op": "read",
+      "bank": "stable",
+      "id": "B"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "stable-tail-end",
+      "op": "claim-tail",
+      "bank": "stable",
+      "id": "stable-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-create",
+      "op": "bank",
+      "bank": "leased",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-F",
+      "op": "place",
+      "bank": "leased",
+      "id": "F",
+      "start": 2,
+      "data": ["f"],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-A",
+      "op": "place",
+      "bank": "leased",
+      "id": "A",
+      "start": 3,
+      "data": ["a0", "a1"],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-B",
+      "op": "place",
+      "bank": "leased",
+      "id": "B",
+      "start": 6,
+      "data": ["b0", "b1", "b2"]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-shrink",
+      "op": "shrink",
+      "bank": "leased",
+      "size": 6,
+      "id": "leased-order"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-hold-7",
+      "op": "lease",
+      "bank": "leased",
+      "id": "L7",
+      "start": 4,
+      "length": 1,
+      "holder": "other-process"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-advance-1",
+      "op": "advance",
+      "bank": "leased",
+      "order": "leased-order"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-tail-blocked",
+      "op": "claim-tail",
+      "bank": "leased",
+      "id": "leased-claim-blocked",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "leased-release-7",
+      "op": "release",
+      "bank": "leased",
+      "id": "L7"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-advance-2",
+      "op": "advance",
+      "bank": "leased",
+      "order": "leased-order"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "leased-tail-end",
+      "op": "claim-tail",
+      "bank": "leased",
+      "id": "leased-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "squat-create",
+      "op": "bank",
+      "bank": "squat",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "squat-F",
+      "op": "place",
+      "bank": "squat",
+      "id": "F",
+      "start": 2,
+      "data": ["f"],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "squat-A",
+      "op": "place",
+      "bank": "squat",
+      "id": "A",
+      "start": 3,
+      "data": ["a0", "a1"],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "squat-B",
+      "op": "place",
+      "bank": "squat",
+      "id": "B",
+      "start": 6,
+      "data": ["b0", "b1", "b2"]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "squat-shrink",
+      "op": "shrink",
+      "bank": "squat",
+      "size": 6,
+      "id": "squat-order"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "squat-place-Q",
+      "op": "place",
+      "bank": "squat",
+      "id": "Q",
+      "start": 3,
+      "data": ["q"]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "squat-advance-1",
+      "op": "advance",
+      "bank": "squat",
+      "order": "squat-order"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "squat-tail-blocked",
+      "op": "claim-tail",
+      "bank": "squat",
+      "id": "squat-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-create",
+      "op": "bank",
+      "bank": "onsite",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-F",
+      "op": "place",
+      "bank": "onsite",
+      "id": "F",
+      "start": 2,
+      "data": ["f"],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-A",
+      "op": "place",
+      "bank": "onsite",
+      "id": "A",
+      "start": 3,
+      "data": ["a0", "a1"],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-B",
+      "op": "place",
+      "bank": "onsite",
+      "id": "B",
+      "start": 6,
+      "data": ["b0", "b1", "b2"]
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-lease-A",
+      "op": "lease",
+      "bank": "onsite",
+      "id": "diag-A",
+      "start": 3,
+      "length": 2,
+      "holder": "diagnostic"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "onsite-shrink",
+      "op": "shrink",
+      "bank": "onsite",
+      "size": 6,
+      "id": "onsite-order"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-read-A",
+      "op": "read",
+      "bank": "onsite",
+      "id": "A"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "onsite-tail-blocked",
+      "op": "claim-tail",
+      "bank": "onsite",
+      "id": "onsite-claim",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "onsite-release-A",
+      "op": "release",
+      "bank": "onsite",
+      "id": "diag-A"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "onsite-retry-shrink",
+      "op": "shrink",
+      "bank": "onsite",
+      "size": 6,
+      "id": "onsite-order-2"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "onsite-advance",
+      "op": "advance",
+      "bank": "onsite",
+      "order": "onsite-order-2"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "onsite-tail-end",
+      "op": "claim-tail",
+      "bank": "onsite",
+      "id": "onsite-claim-2",
+      "start": 6,
+      "length": 3,
+      "consumer": "next"
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "grid-create",
+      "op": "bank",
+      "bank": "grid",
+      "size": 9
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "grid-A",
+      "op": "place",
+      "bank": "grid",
+      "id": "A",
+      "start": 1,
+      "data": ["a0", "a1"],
+      "fixed": false
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "grid-F",
+      "op": "place",
+      "bank": "grid",
+      "id": "F",
+      "start": 4,
+      "data": ["f"],
+      "fixed": true
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "grid-B",
+      "op": "place",
+      "bank": "grid",
+      "id": "B",
+      "start": 5,
+      "data": ["b0", "b1"]
+    }
+  },
+  {
+    "command": "slab",
+    "input": {
+      "event_id": "grid-C",
+      "op": "place",
+      "bank": "grid",
+      "id": "C",
+      "start": 7,
+      "data": ["c0", "c1"]
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "grid-shrink",
+      "op": "shrink",
+      "bank": "grid",
+      "size": 7,
+      "id": "grid-order"
+    }
+  },
+  {
+    "command": "bankresize",
+    "input": {
+      "event_id": "grid-tail-blocked",
+      "op": "claim-tail",
+      "bank": "grid",
+      "id": "grid-claim",
+      "start": 7,
+      "length": 2,
+      "consumer": "next"
+    }
+  }
+]
